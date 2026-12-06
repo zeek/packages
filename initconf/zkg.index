@@ -10,6 +10,9 @@ https://github.com/initconf/icmp-scans.git
 https://github.com/initconf/LetsEncrypt
 https://github.com/initconf/log4j.git
 https://github.com/initconf/misp_intel.git
+https://github.com/initconf/nfs2root
+https://github.com/initconf/offensive-agency
+https://github.com/initconf/os-package-inventory
 https://github.com/initconf/phish-analysis
 https://github.com/initconf/RDP-bruteforce
 https://github.com/initconf/scan-NG
@@ -17,6 +20,3 @@ https://github.com/initconf/sip-attacks.git
 https://github.com/initconf/smtp-url-analysis
 https://github.com/initconf/vnc-scanner
 https://github.com/initconf/ws-discovery-dos
-https://github.com/initconf/offensive-agency.git
-https://github.com/initconf/zeek-os-package-tracking.git
-https://github.com/initconf/nfs2root
