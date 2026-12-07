@@ -1668,12 +1668,19 @@ version = main
 url = https://github.com/initconf/2024-09-cups-linux-rce
 
 [initconf/Apple-RDP-net-assistant-DoS.git]
-description = udp-3283-DoS
+credits = Aashish Sharma
+depends = 
+	zeek >=8.1.0
+description = 
+	Raises the notice DoS::AppleRDPListener when a host in Site::local_nets
+	replies on 3283/udp, the Apple Remote Desktop port abused for
+	amplification attacks. One notice per host and hour.
 script_dir = scripts
-tags = net_listerner, Apple RDP, udp DoS
-test_command = ( cd tests && btest -d )
-version = master
+summary = Reports local hosts that answer on 3283/udp (Apple Remote Desktop), usable as DoS reflectors.
+tags = apple remote desktop, ard, 3283, udp, dos, amplification, reflection, notice
+test_command = cd tests && btest -d
 url = https://github.com/initconf/Apple-RDP-net-assistant-DoS.git
+version = 1.0.0
 
 [initconf/blacklist]
 description = package to manage blacklisted IP address ysing bro
@@ -1683,27 +1690,53 @@ version = master
 url = https://github.com/initconf/blacklist
 
 [initconf/CVE-2017-5638_struts]
-description = package to detect CVE-2017-5638 struts attack
+credits = Scott Campbell, Aashish Sharma
+depends = 
+	zeek >=8.1.0
+description = 
+	Reports OGNL exploit attempts in the Content-Type header, extracts the
+	download URL from the exploit, and then reports DNS lookups, HTTP requests
+	and executable downloads involving that host. Scanner and download host
+	are added to the Intel framework.
 script_dir = scripts
-tags = CVE-2017-5638, struts
-version = master
+summary = Detects Apache Struts CVE-2017-5638 exploit attempts and follows the download URL inside them.
+tags = cve-2017-5638, struts, apache, ognl, http, exploit, notice, intel
+test_command = cd tests && btest -d
 url = https://github.com/initconf/CVE-2017-5638_struts
+version = 2.0.0
 
 [initconf/CVE-2020-16898-Bad-Neighbor.git]
-description = CVE-2020-16898: Bad Neighbor
+credits = Aashish Sharma
+depends = 
+	zeek >=8.1.0
+description = 
+	Raises the notice ICMP::BadNeighbor for an ICMPv6 Router Advertisement
+	whose Recursive DNS Server (RDNSS) option has an even length field, the
+	malformed shape behind CVE-2020-16898 in the Windows TCP/IP stack.
+	Router Advertisements are link-local, so Zeek has to monitor the local
+	segment to see them.
 script_dir = scripts
-tags = 
-test_command = ( cd tests && btest -d )
-version = master
+summary = Detects CVE-2020-16898 "Bad Neighbor": ICMPv6 Router Advertisements with an even-length RDNSS option.
+tags = cve-2020-16898, icmpv6, ipv6, router advertisement, windows, notice
+test_command = cd tests && btest -d
 url = https://github.com/initconf/CVE-2020-16898-Bad-Neighbor.git
+version = 1.0.0
 
 [initconf/detect-kaspersky]
-description = kaspersky
+credits = Aashish Sharma
+depends = 
+	zeek >=8.1.0
+description = 
+	Raises notices for Kaspersky update files seen in HTTP responses (by file
+	type), for requests to known update servers for unknown URLs, and for
+	requests for known update URLs to unknown servers. Plain HTTP only; the
+	server and URL lists date from 2018 and 2019.
 script_dir = scripts
-tags = kaspersky antivirus
-test_command = ( cd tests && btest -d )
-version = v3
+summary = Detects Kaspersky anti-virus products on a network from their HTTP update downloads.
+tags = kaspersky, antivirus, http, inventory, notice
+test_command = cd tests && btest -d
 url = https://github.com/initconf/detect-kaspersky
+version = v5.0.0
 
 [initconf/dns-heuristics]
 description = 
@@ -1714,12 +1747,20 @@ version = main
 url = https://github.com/initconf/dns-heuristics
 
 [initconf/ftp-bruteforce]
-description = ftp-bruteforce
+credits = Aashish Sharma
+depends = 
+	zeek >=8.1.0
+description = 
+	Raises FTP::Bruteforcer when a client tries more than a threshold of
+	distinct user names or passwords within an hour, and a summary notice with
+	the totals. Works on a cluster (counting is done on a proxy). Note: the
+	package turns on FTP password capture, so ftp.log contains passwords.
 script_dir = scripts
-tags = ftp, bruteforce, scan
-test_command = ( cd tests && btest -d )
-version = v2.0-zeek-3.x.x
+summary = Detects FTP password guessing by counting the distinct user names and passwords each client tries.
+tags = ftp, bruteforce, password guessing, scan, notice, cluster
+test_command = cd tests && btest -d
 url = https://github.com/initconf/ftp-bruteforce
+version = v3.0.0
 
 [initconf/icmp-scans.git]
 description = icmp-scans
@@ -1801,12 +1842,20 @@ version = master
 url = https://github.com/initconf/vnc-scanner
 
 [initconf/ws-discovery-dos]
-description = udp-scan
+credits = Aashish Sharma
+depends = 
+	zeek >=8.1.0
+description = 
+	Signatures for the three-byte probes used in WS-Discovery amplification
+	attacks and for the replies to them. The script collects, per spoofed
+	source (the victim), the devices that answered, and raises the notice
+	DoS::SourceList with that list after three minutes.
 script_dir = scripts
-tags = ws-discovery, scan, dos, toshiba, copiers, scanners
-test_command = ( cd tests && btest -d )
-version = v2.0
+summary = Detects WS-Discovery (3702/udp) reflection DoS and lists the devices that answered.
+tags = ws-discovery, dos, amplification, reflection, udp, signatures, notice
+test_command = cd tests && btest -d
 url = https://github.com/initconf/ws-discovery-dos
+version = v3.0.0
 
 [irtimmer/bro-xdp_packet-plugin]
 build_command = ./configure --bro-dist=%(bro_dist)s && make
