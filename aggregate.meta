@@ -1697,7 +1697,7 @@ summary = Watches what blacklisted addresses and networks do on your network: co
 tags = blacklist, blocklist, bloom filter, notice, cluster
 test_command = cd tests && btest -d
 url = https://github.com/initconf/blacklist
-version = 1.0.0
+version = 1.1.0
 
 [initconf/CVE-2017-5638_struts]
 credits = Scott Campbell, Aashish Sharma
