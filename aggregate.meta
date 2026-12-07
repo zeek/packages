@@ -1683,11 +1683,21 @@ url = https://github.com/initconf/Apple-RDP-net-assistant-DoS.git
 version = 1.0.0
 
 [initconf/blacklist]
-description = package to manage blacklisted IP address ysing bro
+credits = Aashish Sharma, Vern Paxson
+depends = 
+	zeek >=8.1.0
+description = 
+	Reads a list of addresses and a list of networks, logs the connections
+	that involve them (blacklist_conn.log), summarises each address's
+	activity over time (blacklist_summary.log) and raises notices for
+	established connections and connection thresholds. Built for large
+	lists: bloom filter on the workers, counting on proxies.
 script_dir = scripts
-tags = blacklist
-version = master
+summary = Watches what blacklisted addresses and networks do on your network: connections, notices, per-address summaries.
+tags = blacklist, blocklist, bloom filter, notice, cluster
+test_command = cd tests && btest -d
 url = https://github.com/initconf/blacklist
+version = 1.0.0
 
 [initconf/CVE-2017-5638_struts]
 credits = Scott Campbell, Aashish Sharma
@@ -1703,7 +1713,7 @@ summary = Detects Apache Struts CVE-2017-5638 exploit attempts and follows the d
 tags = cve-2017-5638, struts, apache, ognl, http, exploit, notice, intel
 test_command = cd tests && btest -d
 url = https://github.com/initconf/CVE-2017-5638_struts
-version = 2.0.0
+version = 2.0.1
 
 [initconf/CVE-2020-16898-Bad-Neighbor.git]
 credits = Aashish Sharma
@@ -1739,12 +1749,22 @@ url = https://github.com/initconf/detect-kaspersky
 version = v5.0.0
 
 [initconf/dns-heuristics]
+credits = Aashish Sharma
+depends = 
+	zeek >=8.1.0
 description = 
+	Counts DNS lookups per source and raises notices at thresholds: a
+	burst of lookups within a second, lookups per day, PTR and TXT
+	lookups, version.bind queries, number of different names and of
+	different servers asked, and refused zone transfers. On a cluster the
+	counting is done on proxies, so a source spread over many workers is
+	counted once.
 script_dir = scripts
-tags = 
-test_command = ( cd tests && btest -d )
-version = main
+summary = Notices for outside hosts that hammer or probe your name servers: lookup spikes, PTR and TXT sweeps, version.bind, zone transfer attempts.
+tags = dns, reconnaissance, scan, zone transfer, notice, cluster
+test_command = cd tests && btest -d
 url = https://github.com/initconf/dns-heuristics
+version = 1.0.0
 
 [initconf/ftp-bruteforce]
 credits = Aashish Sharma
@@ -1763,36 +1783,67 @@ url = https://github.com/initconf/ftp-bruteforce
 version = v3.0.0
 
 [initconf/icmp-scans.git]
-description = icmp-scans
+credits = Aashish Sharma
+depends = 
+	zeek >=8.1.0
+description = 
+	Raises a notice when a source sends ICMP requests to a threshold of
+	different hosts, and a summary of how many hosts it reached. Counting
+	is done on a proxy on a cluster. An optional policy adds a drop action.
 script_dir = scripts
-tags = ftp, bruteforce, scan
-test_command = ( cd tests && btest -d )
-version = master
+summary = Detects ICMP address scans: echo, timestamp, information and address mask sweeps.
+tags = icmp, scan, ping sweep, notice, cluster
+test_command = cd tests && btest -d
 url = https://github.com/initconf/icmp-scans.git
+version = 3.0.0
 
 [initconf/LetsEncrypt]
-description = LetsEncrypt
+credits = Aashish Sharma
+depends = 
+	zeek >=8.1.0
+description = 
+	Reports clients whose /.well-known/acme-challenge request the web
+	server answers with the challenge token, so that scanners imitating
+	a validation server are not learned. Each address is reported once
+	and can be appended to a file and handed to a command. The manager
+	keeps the list on a cluster.
 script_dir = scripts
-tags = 
-test_command = ( cd tests && btest -d )
-version = master
+summary = Learns the addresses of Let's Encrypt validation servers from HTTP traffic.
+tags = letsencrypt, acme, certificate, http, allow-list, notice, cluster
+test_command = cd tests && btest -d
 url = https://github.com/initconf/LetsEncrypt
+version = 2.0.0
 
 [initconf/log4j.git]
-description = zeek package to identify log4j exploit attempts for  CVE-2021-44228
+credits = Aashish Sharma
+depends = 
+	zeek >=8.1.0
+description = 
+	Finds ${jndi:...} exploit strings in HTTP headers and URIs, extracts the
+	callback address, port and domain, adds them to the Intel framework, and
+	reports when a host then connects to that callback. Works on a cluster.
 script_dir = scripts
-tags = 
-test_command = ( cd tests && btest -d )
-version = main
+summary = Detects Log4j (CVE-2021-44228) exploit attempts over HTTP and connections to the callback addresses inside them.
+tags = log4j, log4shell, cve-2021-44228, jndi, http, exploit, intel, notice, cluster
+test_command = cd tests && btest -d
 url = https://github.com/initconf/log4j.git
+version = 1.0.0
 
 [initconf/misp_intel.git]
-description = Zeek package to ingest MISP threat intelligence feeds and log matches in a JSON format suitable for SOC/SIEM consumption
+credits = Aashish Sharma
+depends = 
+	zeek >=8.1.0
+description = 
+	Reads MISP exports through Zeek's intel framework and writes misp.log:
+	one JSON record per matching connection from inside to outside, with
+	defanged addresses and byte counts, written when the connection ends.
+	Filters by size and by intel source. Works on a cluster.
 script_dir = scripts
-tags = misp, intel, threat intelligence, json, siem, ioc
-test_command = ( cd tests && btest -d )
-version = main
+summary = Logs MISP intel matches as JSON records with connection context, for SOC and SIEM use.
+tags = misp, intel, threat intelligence, json, siem, ioc, cluster
+test_command = cd tests && btest -d
 url = https://github.com/initconf/misp_intel.git
+version = 1.0.0
 
 [initconf/phish-analysis]
 description = Suite of smtp related policies includes extracting and logging URLs from emails and various smtp anomaly detection heuristics to help flag phishing emails
@@ -1803,12 +1854,20 @@ version = master
 url = https://github.com/initconf/phish-analysis
 
 [initconf/RDP-bruteforce]
-description = rdp-bruteforce
+credits = Aashish Sharma, Vern Paxson
+depends = 
+	zeek >=8.1.0
+description = 
+	Raises notices for tool account names (RDP::HotAccount), many requests
+	for one account (RDP::PasswordGuessing) and many accounts or hosts
+	(RDP::BruteforceScan), from the cookie in rdp.log. Counting is done on
+	the manager on a cluster.
 script_dir = scripts
-tags = rdp, bruteforce, scan
-test_command = ( cd tests && btest -d )
-version = master
+summary = Detects RDP password guessing from the account names in connection requests.
+tags = rdp, bruteforce, password guessing, scan, notice, cluster
+test_command = cd tests && btest -d
 url = https://github.com/initconf/RDP-bruteforce
+version = 1.0.0
 
 [initconf/scan-NG]
 description = scan detection in 2.x world. Forward porting of bro-1.5.3 scan.bro accompanied with new heuristics and quicker detections
@@ -1818,12 +1877,20 @@ version = v3.0
 url = https://github.com/initconf/scan-NG
 
 [initconf/sip-attacks.git]
-description = sip-attacks
+credits = Aashish Sharma
+depends = 
+	zeek >=8.1.0
+description = 
+	Raises SIP::Code_401_403 when a client has had a threshold of SIP
+	requests refused (401, 403, 487, 503), and SIP::BadUserAgent for
+	sipvicious-style scanner names in From, To or User-Agent. Counting is
+	done on a proxy on a cluster. An optional policy adds a drop action.
 script_dir = scripts
-tags = sip, voip
-test_command = ( cd tests && btest -d )
-version = master
+summary = Detects SIP scanning and password guessing: repeatedly refused requests, and scanners that name themselves.
+tags = sip, voip, bruteforce, scan, sipvicious, notice, cluster
+test_command = cd tests && btest -d
 url = https://github.com/initconf/sip-attacks.git
+version = 1.0.0
 
 [initconf/smtp-url-analysis]
 description = Suite of smtp related policies includes extracting and logging URLs from emails and various smtp anomaly detection heuristics to help flag phishing emails
@@ -1852,10 +1919,10 @@ description =
 	DoS::SourceList with that list after three minutes.
 script_dir = scripts
 summary = Detects WS-Discovery (3702/udp) reflection DoS and lists the devices that answered.
-tags = ws-discovery, dos, amplification, reflection, udp, signatures, notice
+tags = ws-discovery, dos, amplification, reflection, udp, signatures, notice, cluster
 test_command = cd tests && btest -d
 url = https://github.com/initconf/ws-discovery-dos
-version = v3.0.0
+version = v3.1.0
 
 [irtimmer/bro-xdp_packet-plugin]
 build_command = ./configure --bro-dist=%(bro_dist)s && make
