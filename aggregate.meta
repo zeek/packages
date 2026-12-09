@@ -2874,6 +2874,21 @@ test_command = ( cd tests && btest -d )
 version = master
 url = https://github.com/vitalyrepin/uap-bro
 
+[zeek-flowmeter/zeek-flowmeter]
+aliases = flowmeter
+depends = 
+	zeek >=8.0.5
+description = Flow features for every connection Zeek tracks, in the style of
+	CICFlowMeter: packet counts and sizes, header and payload sizes,
+	inter-arrival times, TCP flags, subflows, bulk transmissions, active and idle
+	periods, and TCP windows. One row per conn.log row in flowmeter.log, keyed
+	by uid, for traffic classification and machine learning.
+script_dir = scripts
+tags = flow, features, cicflowmeter, statistics, machine learning, traffic classification, conn
+test_command = cd testing && btest -d -j
+url = https://github.com/zeek-flowmeter/zeek-flowmeter
+version = v1.1.0
+
 [zeek-packages/zeek-agent-v2]
 build_command = git describe --always --long | sed 's/-[^-]*$//' >scripts/version.dat || true
 depends = 
