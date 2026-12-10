@@ -1813,6 +1813,16 @@ test_command = cd tests && btest -d
 url = https://github.com/initconf/icmp-scans.git
 version = 3.0.0
 
+[initconf/iis2bleed]
+depends = zeek >=8.1.1
+description = Detection for iis2bleed (CVE-2026-145705), an HTTP.sys out-of-bounds read reached through a two-range request over HTTP/2 or HTTP/3. Zeek has no HTTP/2 analyzer and the attack normally travels inside TLS or QUIC, so the package covers what is visible: (a) cleartext HTTP requests for IIS 8.3 short names (iis2bleed_shortname.log; a notice for short names of .CON files), (c) replies whose Content-Range end is below its start, using Zeek's HTTP_non_positive_content_range weird (iis2bleed_range.log and a notice), and (d) a passive inventory of local servers with a Microsoft-HTTPAPI or Microsoft-IIS banner, TLS ALPN h2, or a QUIC reply (iis2bleed_inventory.log). Cluster-safe deduplication on proxies. Notices are log only by default.
+script_dir = scripts
+summary = Detects what is visible on the wire of iis2bleed (CVE-2026-145705, HTTP.sys range over-read on HTTP/2 and HTTP/3): cleartext 8.3 short-name requests, malformed Content-Range replies, and an inventory of local http.sys/IIS, h2 and QUIC servers.
+tags = iis, http.sys, httpapi, http2, http3, quic, range, cve-2026-145705, iis2bleed
+test_command = cd tests && btest -d
+url = https://github.com/initconf/iis2bleed
+version = 0.1.0
+
 [initconf/LetsEncrypt]
 credits = Aashish Sharma
 depends = 
@@ -1861,6 +1871,103 @@ tags = misp, intel, threat intelligence, json, siem, ioc, cluster
 test_command = cd tests && btest -d
 url = https://github.com/initconf/misp_intel.git
 version = 1.1.0
+
+[initconf/nemesiis]
+depends = zeek >=8.1.1
+description = Detection for NemesIIS (CVE-2026-142748, ASP.NET code injection through the URL path): a line-separator-class character (U+2000-U+200A, U+2028, U+2029, U+0085), a curly or full-width double quote and a noncanonical dot directory together in the decoded path of an inbound HTTP request (percent and percent-u escapes decoded in up to four rounds), and 2xx replies to such requests. Writes nemesiis.log; notices are log only by default.
+script_dir = scripts
+summary = Detects NemesIIS (CVE-2026-142748) exploit attempts: a line-separator character, a curly quote and a dot directory in the decoded path of an inbound HTTP request.
+tags = iis, asp.net, dotnet, http, rce, cve-2026-142748, nemesiis
+test_command = cd tests && btest -d
+url = https://github.com/initconf/nemesiis
+version = 0.3.1
+
+[initconf/nfs2root]
+build_command = ./build.sh
+depends = zeek >=7.0.0
+description = Detection for CVE-2026-99362 (Linux nfsd NFSv4.1 SEQUENCE slot reply-cache overflow): Spicy parser for NFSv4 COMPOUND headers on 2049/tcp; notices for small CREATE_SESSION cached-reply sizes, tagged cachethis SEQUENCE, the combined request shape, REP_TOO_BIG rejections and no-reply outcomes. Also writes nfs_version.log, an inventory of NFS servers, each row marked as confirmed by a server reply or not: versions, security flavors, companion RPC programs and NFSv4.1 server/client identity. Log only.
+plugin_dir = build
+script_dir = scripts
+tags = linux, kernel, nfs, nfsv3, nfsv4, nfsd, rpc, inventory, spicy, cve-2026-99362
+test_command = cd tests && btest -d
+version = 1.1.0
+url = https://github.com/initconf/nfs2root
+
+[initconf/offensive-agency]
+depends = 
+	zeek >=8.0.0
+description = 
+	Pulls the free offensive.agency feed (data by ONYPHE) of Internet-exposed
+	offensive AI agent consoles -- ARTEX, CyberStrikeAI, PentAGI, HexStrike,
+	RedAmon, Strix and others -- on the manager every 30 minutes (conditional
+	ETag requests), filters it for precision (confirmed detections only, no
+	shared CDN fronts, short age limit for cloud addresses) and syncs it into
+	the Intel framework, which distributes it to all workers.
+	.
+	On top of the IP/domain matches it ships behavioural signatures taken from
+	each agent's documented traces (User-Agents, C2/implant headers, payload
+	markers, update and telemetry endpoints, OAST callback lookups). All
+	findings are decided once, on the manager, into direction-aware notices
+	and an offensive_agency.log, deduplicated per logical finding.
+	.
+	Optional second source: ThreatDefence agentic-attack-detections (MIT),
+	report-sourced IPs and domains of AI-agent attack operators (C2, payload,
+	skimmer and attack-source hosts), fetched by cron with
+	tools/fetch-threatdefence.sh (python3) and read via the td_file option.
+	.
+	All tunables are Config framework options (no redef needed). A site
+	add-on (offensive-agency/lbl) adds site values and notice actions; it is
+	loaded with the package when its config file scripts/lbl/lbl.cfg exists.
+external_depends = 
+	curl >=7.68.0
+name = offensive-agency
+script_dir = scripts
+summary = Detect offensive AI agent infrastructure and activity (offensive.agency / ONYPHE feed) on Zeek clusters.
+tags = 
+	intel
+	threat intelligence
+	offensive ai
+	ai agents
+	threatdefence
+	cluster
+	notice
+test_command = cd tests && btest
+version = v1.3.0
+url = https://github.com/initconf/offensive-agency
+
+[initconf/os-package-inventory]
+credits = 
+	Johanna Amann (OS and package tracking, from 0xxon/zeek-os-package-tracking)
+	Aashish Sharma (detectors, CVE table generator, tests)
+depends = 
+	zeek >=8.1.0
+description = 
+	Builds an inventory of operating systems and installed packages from the
+	plain-HTTP requests package managers make (APT, libdnf/dnf5, FreeBSD pkg
+	and freebsd-update, Windows CryptoAPI), with no agent and no scanning.
+	.
+	Three detectors run on top of it: hosts on an end-of-life OS release and
+	the ones that keep running it for days; apt versions with known
+	root-level CVEs; and downloads of package versions the distribution has
+	since patched, matched against CVE data generated from OSV.dev.
+	.
+	Based on 0xxon/zeek-os-package-tracking, which provides the tracking.
+	Load one of the two packages, not both.
+external_depends = 
+	python3 >=3.8
+summary = Passive inventory of operating systems and installed packages from package-manager traffic, with end-of-life and CVE detectors.
+tags = 
+	inventory
+	operating system
+	packages
+	software
+	end-of-life
+	cve
+	vulnerability
+	notice
+test_command = cd tests && btest -d
+url = https://github.com/initconf/os-package-inventory
+version = 1.0.2
 
 [initconf/phish-analysis]
 description = Suite of smtp related policies includes extracting and logging URLs from emails and various smtp anomaly detection heuristics to help flag phishing emails
