@@ -1890,7 +1890,7 @@ plugin_dir = build
 script_dir = scripts
 tags = linux, kernel, nfs, nfsv3, nfsv4, nfsd, rpc, inventory, spicy, cve-2026-99362
 test_command = cd tests && btest -d
-version = 1.1.0
+version = 1.2.0
 url = https://github.com/initconf/nfs2root
 
 [initconf/offensive-agency]
@@ -2994,7 +2994,7 @@ script_dir = scripts
 tags = flow, features, cicflowmeter, statistics, machine learning, traffic classification, conn
 test_command = cd testing && btest -d -j
 url = https://github.com/zeek-flowmeter/zeek-flowmeter
-version = v1.1.0
+version = v1.1.1
 
 [zeek-packages/zeek-agent-v2]
 build_command = git describe --always --long | sed 's/-[^-]*$//' >scripts/version.dat || true
