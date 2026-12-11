@@ -1890,7 +1890,7 @@ plugin_dir = build
 script_dir = scripts
 tags = linux, kernel, nfs, nfsv3, nfsv4, nfsd, rpc, inventory, spicy, cve-2026-99362
 test_command = cd tests && btest -d
-version = 1.2.0
+version = 1.2.2
 url = https://github.com/initconf/nfs2root
 
 [initconf/offensive-agency]
