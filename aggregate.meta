@@ -941,6 +941,14 @@ tags = C2, ICMP, RAT, Windows, Malware
 version = v0.1.3
 url = https://github.com/corelight/pingback
 
+[corelight/shared-zeek-intel]
+build_command = ./configure && make
+description = Shares cluster intel, cutting per-worker memory. The manager publishes memory-mapped indicator tables, which workers map read-only and match through the usual Intel::seen path.
+script_dir = scripts/Corelight/SharedIntel
+test_command = make test
+url = https://github.com/corelight/shared-zeek-intel
+version = main
+
 [corelight/top-dns]
 depends = 
 	zeek/sethhall/domain-tld *
