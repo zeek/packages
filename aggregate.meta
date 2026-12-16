@@ -1516,6 +1516,28 @@ test_command = cd testing && btest -c btest.cfg
 url = https://github.com/evantypanski/spicy-redis
 version = main
 
+[f0rw4rd/cod3-zeek]
+build_command = mkdir -p build && spicyz -o build/codesys.hlto analyzer/codesys.spicy analyzer/codesys.evt analyzer/zeek_codesys.spicy
+credits = Limes Security (https://limessecurity.com)
+depends = 
+	zeek >=7.2.0
+description = Parses the CODESYS V3 PDU protocol (block driver, router
+	datagram, channel, services and tags) over TCP 11740-11743, Schneider
+	TCP 1105, UDP 1740-1743 and the gateway on TCP 1217. Logs every service
+	transaction, channel and runtime identity (also to software.log), and
+	raises notices for probing, reconnaissance (also through the gateway),
+	insecure devices, unauthenticated and critical program changes,
+	password guessing, weak authentication, the CVE-2026-127148
+	out-of-order block store and protocol abuse. Cluster-aware; content
+	signatures find the protocol on non-standard ports.
+plugin_dir = build
+script_dir = scripts
+summary = CODESYS V3 protocol analyzer (Spicy) with ICS detections
+tags = ics, ot, scada, plc, codesys, spicy, zeek plugin, protocol analyzer
+test_command = python3 tools/check_expected.py --dir examples
+url = https://github.com/f0rw4rd/cod3-zeek
+version = v0.1.2
+
 [fatemabw/bro-inventory-scripts]
 description = Find different type of OSes and AV software in your network traffic.
 script_dir = scripts
