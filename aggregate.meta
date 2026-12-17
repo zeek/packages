@@ -2504,6 +2504,21 @@ user_vars =
 url = https://github.com/ncsa/bro-zeromq-writer
 version = master
 
+[nodecode/zeek-nodecode]
+depends = 
+	zeek >=4.0.0
+description = Turns each notice the notice framework emits into a chat request to
+	Nodecode Cyber v1 (https://nodecode.ai), an abliterated DeepSeek V4.1
+	Flash served in the EU with memory-only zero data retention, and appends
+	the model's verdict to a JSONL file. The notice goes out as JSON (note
+	type, message, addresses, port, uid); the answer comes back as a
+	severity, a confidence and a short reason, one per line.
+script_dir = scripts
+summary = Ask Nodecode Cyber v1 for a one-line triage verdict on every notice
+tags = zeek scripting, notices, ai, triage, llm, nodecode
+url = https://github.com/nodecode-ai/zeek-nodecode
+version = main
+
 [nskelsey/aaalm]
 description = Tag and group devices based on a LAN's structure
 script_dir = scripts
