@@ -2397,9 +2397,10 @@ version = main
 
 [micrictor/smbfp]
 credits = Michael Torres <mic.ric.tor@gmail.com>
-description = A package to create a fingerprint of SMB clients
+depends = zeek >=7.1.0
+description = Fingerprints SMB clients from the unencrypted session establishment. SMB1 uses the original smbfp fields, SMB2/3 a seven-feature fingerprint that also works on encrypted SMB3 sessions.
 script_dir = scripts
-tags = smb, fingerprint
+tags = smb, smb2, smb3, fingerprint, encryption, ntlm, forensics
 url = https://github.com/micrictor/smbfp
 version = master
 
