@@ -591,20 +591,6 @@ test_command = cd testing && btest -c btest.cfg
 url = https://github.com/cisagov/icsnpp-omron-fins
 version = main
 
-[cisagov/icsnpp-opcua-binary]
-build_command = ./configure && make
-build_dir = build/ICSNPP_OPCUA_Binary.tgz
-credits = Kent Kvarfordt <kent.kvarfordt@inl.gov>
-depends = 
-	zkg >=2.0
-	zeek >=5.2.0
-description = OPC Unified Architecture Binary plugin for parsing and logging of the OPC UA Binary protocol - CISA ICSNPP
-script_dir = build/scripts/icsnpp/opcua-binary
-tags = opcua, opcua_binary, opc, ICS, CISA, INL, ICSNPP, icsnpp, zeek plugin, log writer, protocol analyzer
-test_command = cd tests && btest -c btest.cfg
-url = https://github.com/cisagov/icsnpp-opcua-binary
-version = v2.0.0
-
 [cisagov/icsnpp-profinet-io-cm]
 build_command = mkdir -p build && cd build && SPICYZ=$(command -v spicyz || echo %(package_base)s/spicy-plugin/build/bin/spicyz) cmake -DCMAKE_BUILD_TYPE=Debug .. && cmake --build .
 credits = Taegan Williams <taegan.williams@inl.gov>
@@ -2247,17 +2233,6 @@ tags = intel, limits, threshold
 test_command = cd testing && btest -d
 url = https://github.com/J-Gras/intel-limiter
 version = 1.0.0
-
-[j-gras/intel-seen-more]
-depends = 
-	zeek >=3.2
-description = Additional seen-triggers for Zeek's intelligence framework.
-script_dir = scripts
-suggests = 
-	sethhall/domain-tld *
-tags = intel, seen
-url = https://github.com/J-Gras/intel-seen-more
-version = 0.4.0
 
 [jbaggs/anomalous-dns]
 config_files = domain-whitelist.zeek, fast_flux-whitelist.zeek, recursive-whitelist.zeek, scripts/__load__.zeek, scripts/domain-whitelist.zeek, scripts/fast_flux-whitelist.zeek, scripts/recursive-whitelist.zeek
