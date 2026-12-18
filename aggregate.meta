@@ -395,6 +395,13 @@ tags = input, labels
 url = https://github.com/bricata/flow_labels
 version = master
 
+[brimsec/geoip-conn]
+description = Adds additional fields to the conn.log for the data obtained via Zeek's GeoLocation feature (https://docs.zeek.org/en/current/frameworks/geoip.html).
+script_dir = zeek
+tags = conn, geolocation, logging
+version = main
+url = https://github.com/brimsec/geoip-conn
+
 [captainGeech42/zeek-bogon]
 author = Zander Work (@captainGeech42)
 description = Label bogon IPs in conn.log
@@ -1139,6 +1146,16 @@ summary = A Zeek OSPF packet analyzer, based on Spicy.
 test_command = cd tests && PATH=$(zkg config plugin_dir)/packages/spicy-plugin/bin:$PATH btest -d -j $(nproc)
 url = https://github.com/corelight/zeek-spicy-ospf
 version = v0.1.6
+
+[corelight/zeek-spicy-stun]
+build_command = mkdir -p build && cd build && SPICYZ=$(command -v spicyz || echo %(package_base)s/spicy-plugin/build/bin/spicyz) cmake .. && cmake --build .
+description = A Zeek STUN protocol analyzer based on Spicy.
+plugin_dir = build/spicy-modules
+script_dir = analyzer
+summary = A Zeek STUN protocol analyzer based on Spicy.
+test_command = cd tests && PATH=$(zkg config plugin_dir)/packages/spicy-plugin/bin:$PATH btest -d -j $(nproc)
+url = https://github.com/corelight/zeek-spicy-stun
+version = v0.2.13
 
 [corelight/zeek-spicy-wireguard]
 build_command = mkdir -p build && cd build && SPICYZ=$(command -v spicyz || echo %(package_base)s/spicy-plugin/build/bin/spicyz) cmake .. && cmake --build .
@@ -2487,6 +2504,21 @@ user_vars =
 	ZEROMQ_PREFIX [/usr/local] "ZeroMQ install prefix"
 url = https://github.com/ncsa/bro-zeromq-writer
 version = master
+
+[nodecode/zeek-nodecode]
+depends = 
+	zeek >=4.0.0
+description = Turns each notice the notice framework emits into a chat request to
+	Nodecode Cyber v1 (https://nodecode.ai), an abliterated DeepSeek V4.1
+	Flash served in the EU with memory-only zero data retention, and appends
+	the model's verdict to a JSONL file. The notice goes out as JSON (note
+	type, message, addresses, port, uid); the answer comes back as a
+	severity, a confidence and a short reason, one per line.
+script_dir = scripts
+summary = Ask Nodecode Cyber v1 for a one-line triage verdict on every notice
+tags = zeek scripting, notices, ai, triage, llm, nodecode
+url = https://github.com/nodecode-ai/zeek-nodecode
+version = main
 
 [nskelsey/aaalm]
 description = Tag and group devices based on a LAN's structure
