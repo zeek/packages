@@ -1036,16 +1036,6 @@ test_command = cd testing && btest -c btest.cfg
 url = https://github.com/corelight/zeek-log-writer-nats
 version = v0.5.0
 
-[corelight/zeek-long-connections]
-aliases = zeek-long-connections bro-long-connections
-depends = zkg >=2.0.7
-description = Find and log long-lived connections into a "conn_long" log.
-script_dir = scripts
-tags = conn
-test_command = cd testing && btest -c btest.cfg
-version = v1.3.2
-url = https://github.com/corelight/zeek-long-connections
-
 [corelight/zeek-macho]
 build_command = ./configure --enable-debug --zeek-dist=%(zeek_dist)s && make
 description = This package provides some basic analysis for Mach-o files.
