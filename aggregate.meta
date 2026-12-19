@@ -2444,6 +2444,16 @@ test_command = make test
 url = https://github.com/MITRECND/bro-http2
 version = 0.6.1
 
+[mvlnetdev/dportmatch]
+credits = M. van Leeuwen
+depends = 
+	zeek >=2.6.3
+description = Zeek package to add a destination port to the meta fields in Zeek. It creates a notice when both the intel and the destination port matches. This adds a feature that can be used to reduce false positives.
+script_dir = scripts
+tags = Zeek package, dport, port, intel, dport match
+url = https://github.com/mvlnetdev/dportmatch
+version = main
+
 [ncsa/bro-doctor]
 depends = 
 	j-gras/add-node-names *
@@ -3236,6 +3246,16 @@ user_vars =
 	netmap_root_dir [] "Root directory of Netmap installation"
 url = https://github.com/zeek/zeek-netmap
 version = v2.0.1
+
+[zeek/zeek-packet-source-udp]
+build_command = mkdir build && cd build && cmake ../ && make
+description = An opinionated Zeek packet source for the cloud.
+name = zeek-packet-source-udp
+plugin_dir = build
+tags = udp zeek vxlan geneve io_uring recvmmsg
+test_command = true
+url = https://github.com/zeek/zeek-packet-source-udp
+version = v0.2.0
 
 [zeek/zeek-perf-support]
 build_command = ./configure && cmake --build build
